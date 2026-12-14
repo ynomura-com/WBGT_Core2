@@ -3,8 +3,7 @@
 M5Stack Core2 の画面に、暑さ指数(WBGT)を **危険度で色分けした顔アイコン** と **区分名称** で表示するプログラムです。
 センサーには M5Stack の環境センサーユニット **ENV III**(SHT30 + QMP6988)を使います。
 
-<!-- 画面の写真を docs/screenshot.jpg に置いて、次の行のコメントを外してください -->
-<!-- ![screenshot](docs/screenshot.jpg) -->
+![screenshot](docs/screenshot.jpg)
 
 ## 特長
 
