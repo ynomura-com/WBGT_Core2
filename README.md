@@ -60,8 +60,8 @@ Port Aの電源は **5V** です。BME280 の基板には、3.3V 専用で、5V 
 ## ビルドと書き込み
 
 ```bash
-git clone <このリポジトリのURL>
-cd <リポジトリ名>
+git clone https://github.com/ynomura-com/WBGT_Core2
+cd WBGT_Core2
 pio run -t upload
 pio device monitor     # シリアルで値を確認(115200 bps)
 ```
