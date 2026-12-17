@@ -226,6 +226,30 @@ void readSensor() {
 }
 
 // ---------- 画面描画 ----------
+// バッテリー残量(左上): 電池アイコン + % + 充電中表示。取得できないときは何も描かない
+void drawBattery(int x, int y) {
+  int lv = M5.Power.getBatteryLevel();       // 0〜100、取得できなければ負の値
+  if (lv < 0) return;
+  lv = constrain(lv, 0, 100);
+  bool charging = (M5.Power.isCharging() == m5::Power_Class::is_charging);
+
+  uint16_t col = (lv <= 20) ? C(217, 35, 45) : (lv <= 50) ? C(255, 200, 0) : C(60, 200, 90);
+  uint16_t frame = C(200, 200, 200);
+  const int w = 30, h = 14;
+  canvas.drawRect(x, y, w, h, frame);
+  canvas.fillRect(x + w, y + 4, 3, h - 8, frame);              // 端子
+  int fw = (w - 4) * lv / 100;
+  if (fw > 0) canvas.fillRect(x + 2, y + 2, fw, h - 4, col);   // 残量
+
+  char b[24];
+  if (charging) snprintf(b, sizeof(b), "%d%% 充電中", lv);
+  else          snprintf(b, sizeof(b), "%d%%", lv);
+  canvas.setFont(&fonts::lgfxJapanGothic_16);
+  canvas.setTextColor(frame);
+  canvas.setTextDatum(top_left);
+  canvas.drawString(b, x + w + 8, y - 2);
+}
+
 void draw() {
   canvas.fillScreen(TFT_BLACK);
 
@@ -236,6 +260,7 @@ void draw() {
     canvas.drawString("センサーエラー", 160, 105);
     canvas.setFont(&fonts::lgfxJapanGothic_16);
     canvas.drawString(bmpOnly ? "BMP280は湿度がなく非対応です" : "ENV III / BME280 の接続を確認", 160, 140);
+    drawBattery(10, 12);
     canvas.pushSprite(0, 0);
     return;
   }
@@ -279,6 +304,8 @@ void draw() {
   canvas.setTextDatum(top_center);
   snprintf(buf, sizeof(buf), "センサー: %s", sensorName());
   canvas.drawString(buf, 80, 212);
+
+  drawBattery(10, 12);                       // 左上にバッテリー残量
 
   canvas.pushSprite(0, 0);
 }
